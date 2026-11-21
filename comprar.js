@@ -25,20 +25,24 @@ const brl = n => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFr
 // Estado da venda: a tela certa sai daqui (plano -> conta -> pagamento -> download).
 // Link "Trocar para o anual" da Minha conta chega com ?plano=anual.
 const planoDaUrl = new URLSearchParams(location.search).get("plano");
-let plano = ["anual", "mensal", "gratis"].includes(planoDaUrl) ? planoDaUrl : null;      // "mensal" | "anual"
+// Voltou do Mercado Pago depois de tentar o mensal no cartão sem liberar: reabre o pagamento com a sugestão do Pix.
+const lerFlag = () => { try { return sessionStorage.getItem("rs-cartao") === "1"; } catch { return false; } };
+const gravarFlag = on => { try { on ? sessionStorage.setItem("rs-cartao", "1") : sessionStorage.removeItem("rs-cartao"); } catch {} };
+let tentouCartao = lerFlag();
+let plano = ["anual", "mensal", "pix", "gratis"].includes(planoDaUrl) ? planoDaUrl : tentouCartao ? "mensal" : null;
 let usuario = null;    // conta com e-mail confirmado
 let ativo = false;     // plano já liberado pelo servidor
 let precos = { mensal: 9.9, anual: 79.9 };
 let stopPlan = null;
 let ultimoPasso = 0;
 
-const NOMES = { mensal: "Mensal", anual: "Anual" };
+const NOMES = { mensal: "Mensal (cartão, renova todo mês)", anual: "Anual", pix: "Mensal no Pix (1 mês, não renova)" };
 const precoDo = p => (p === "anual" ? precos.anual : precos.mensal);
 
 // Preços vêm do Worker; o HTML já traz os valores padrão.
 fetch(`${WORKER_URL}/precos`).then(r => r.ok ? r.json() : Promise.reject()).then(p => {
   precos = { mensal: p.mensal, anual: p.promo ? p.anualAtual : p.anual };
-  document.querySelector(".pMensal").textContent = brl(precos.mensal);
+  document.querySelectorAll(".pMensal").forEach(e => { e.textContent = brl(precos.mensal); });
   document.querySelector(".pAnual").textContent = brl(precos.anual);
   const economia = precos.mensal * 12 - precos.anual;
   $("economia").textContent = economia > 0 ? `Você economiza R$ ${brl(economia)} por ano` : "";
@@ -136,7 +140,7 @@ onAuthStateChanged(auth, user => {
     stopPlan = onSnapshot(doc(db, "users", usuario.uid), snap => {
       const until = snap.data()?.paidUntil?.toDate();
       ativo = !!until && until > new Date();
-      if (ativo) say("");
+      if (ativo) { say(""); tentouCartao = false; gravarFlag(false); }
       render();
     }, () => say("Não foi possível ler seu plano agora."));
   }
@@ -154,6 +158,9 @@ function render() {
   $("pagoMsg").hidden = gratis;
   $("avisoGratis").hidden = !gratis;
   $("avisoTroca").hidden = !(plano === "anual" && ativo);
+  $("avisoPix").hidden = plano !== "pix";
+  $("sugestaoPix").hidden = !(plano === "mensal" && tentouCartao && !ativo);
+  $("mpEmailCampo").hidden = plano !== "mensal"; // só a assinatura no cartão pede login no MP com este e-mail
   for (let n = 1; n <= 4; n++) $(`passo${n}`).hidden = n !== passo;
   $("prog").dataset.step = passo;
   $("progTxt").textContent = `Passo ${passo} de 4`;
@@ -172,8 +179,8 @@ async function pagar(btn) {
   ocupar(btn, true);
   say("");
   try {
-    const [path, body] = plano === "anual"
-      ? ["/anual", {}]
+    const [path, body] = plano === "anual" ? ["/anual", {}]
+      : plano === "pix" ? ["/mensal-pix", {}]
       : ["/checkout", { payerEmail: $("mpEmail").value.trim(), plano: "mensal" }];
     const res = await fetch(`${WORKER_URL}${path}`, {
       method: "POST",
@@ -183,6 +190,7 @@ async function pagar(btn) {
     const data = await res.json().catch(() => ({}));
     // Só redireciona para o Mercado Pago (produção ou sandbox).
     if (!res.ok || !/^https:\/\/([a-z0-9-]+\.)*(mercadopago\.com(\.br)?|mpago\.la)\//.test(data.url || "")) throw new Error(data.error);
+    gravarFlag(plano === "mensal");
     location.href = data.url;
   } catch (e) {
     say(e.message === "email" ? "Confira o e-mail do Mercado Pago." : "Não foi possível abrir o pagamento. Tente de novo.");
@@ -190,6 +198,9 @@ async function pagar(btn) {
   }
 }
 $("pagarBtn").onclick = () => pagar($("pagarBtn"));
+$("irPix").onclick = () => { plano = "pix"; say(""); render(); };
+// Voltar do Mercado Pago pelo botão "voltar" do navegador pode reabrir a página da memória: recarrega para ver a sugestão.
+addEventListener("pageshow", e => { if (e.persisted && lerFlag()) location.reload(); });
 
 async function verificar(avisar) {
   const btn = $("verificarBtn");
@@ -197,6 +208,7 @@ async function verificar(avisar) {
   try {
     const res = await fetch(`${WORKER_URL}/verificar`, { method: "POST", headers: { Authorization: await token() } });
     const data = await res.json().catch(() => ({}));
+    if (avisar && !data.ok && res.ok && plano === "mensal") { tentouCartao = true; render(); } // mostra a saída pelo Pix
     if (avisar && !data.ok) say(res.ok
       ? "Ainda não achamos pagamento aprovado nesta conta. Se acabou de pagar, espere alguns minutos e tente de novo."
       : "Não foi possível verificar agora. Tente de novo.");

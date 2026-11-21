@@ -28,7 +28,7 @@ const reautenticar = async () => {
 };
 const token = async () => `Bearer ${await auth.currentUser.getIdToken()}`;
 const data = d => d.toLocaleDateString("pt-BR");
-const NOMES = { mensal: "Mensal", anual: "Anual", teste: "Teste", familia: "Família" };
+const NOMES = { mensal: "Mensal", anual: "Anual", "mensal-pix": "Mensal no Pix", teste: "Teste", familia: "Família" };
 
 const ERROS = {
   "auth/invalid-credential": "E-mail ou senha incorretos.",
@@ -186,7 +186,7 @@ function render(d) {
 }
 
 // Recibo de exibição: montado com os dados do pagamento que o servidor devolveu. Não é nota fiscal.
-const DESCRICAO = { Anual: "Plano anual (12 meses)", Mensal: "Plano mensal (renovação)" };
+const DESCRICAO = { Anual: "Plano anual (12 meses)", Mensal: "Plano mensal (renovação)", "Mensal (Pix)": "1 mês no Pix (não renova)" };
 function mostrarRecibo(p) {
   const valor = `R$ ${p.valor.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
   $("reciboNum").textContent = p.id || "—";
