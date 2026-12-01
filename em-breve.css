@@ -1,0 +1,61 @@
+/* Página "Em breve" com tema de Natal — mesma paleta do site e do app */
+:root {
+  --bg: #0a0d0b; --line: #2a3730; --text: #eef3ef; --muted: #93a198; --silver: #c5cec8;
+  --green: #6ef52a; --green-deep: #2fa80e; --red: #e8262b; --gold: #ffcf4a;
+  --mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+html.emFrame { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse at 50% 35%, rgba(110,245,42,.10), transparent 60%), var(--bg);
+  color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(110,245,42,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(110,245,42,.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+a { color: inherit; text-underline-offset: 3px; }
+#neve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* Varal de luzes no topo */
+.luzes { position: relative; height: 70px; z-index: 1; }
+.fio { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fio path { fill: none; stroke: #1f2a23; stroke-width: 2; }
+.luzes ul { list-style: none; margin: 0; padding: 0 2%; display: flex; justify-content: space-between; position: relative; }
+.luzes li { width: 12px; height: 20px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; margin-top: 24px; position: relative;
+  background: var(--green); box-shadow: 0 4px 18px 2px var(--green); animation: pisca 1.6s ease-in-out infinite; }
+.luzes li::before { content: ""; position: absolute; top: -5px; left: 3px; width: 6px; height: 6px; background: #2a3730; border-radius: 2px; }
+.luzes li:nth-child(odd) { margin-top: 14px; }
+.luzes li:nth-child(3n+2) { background: var(--red); box-shadow: 0 4px 18px 2px var(--red); animation-delay: .4s; }
+.luzes li:nth-child(3n) { background: var(--gold); box-shadow: 0 4px 18px 2px var(--gold); animation-delay: .8s; }
+.luzes li:nth-child(n+9) { display: none; }
+@media (min-width: 640px) { .luzes li:nth-child(n+9) { display: block; } }
+@keyframes pisca { 0%, 100% { opacity: 1; } 50% { opacity: .35; box-shadow: none; } }
+
+/* Conteúdo */
+.palco { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 20px 40px; }
+.marca { position: relative; width: 96px; height: 96px; margin-bottom: 14px; filter: drop-shadow(0 0 26px rgba(110,245,42,.35)); }
+.marca img { display: block; }
+.gorro { position: absolute; width: 62px; top: -26px; left: 22px; transform: rotate(14deg); }
+.nome { margin: 0 0 22px; display: flex; flex-direction: column; line-height: 1; }
+.nome b { font-style: italic; font-weight: 800; font-size: 22px; letter-spacing: .01em; }
+.nome small { font-family: var(--mono); color: var(--green); font-size: 12px; letter-spacing: .3em; margin-top: 6px; }
+h1 { margin: 0; font-size: clamp(40px, 9vw, 84px); line-height: 1; letter-spacing: -.02em; font-weight: 800; text-wrap: balance; }
+h1 span { display: block; color: var(--green); text-shadow: 0 0 30px rgba(110,245,42,.45); }
+.sub { color: var(--muted); font-size: 18px; max-width: 34ch; margin: 22px auto 0; }
+.festas { margin: 30px 0 0; padding: 10px 20px; border: 1px solid rgba(232,38,43,.45); border-radius: 999px; background: rgba(232,38,43,.08); color: var(--silver); font-weight: 600; }
+.contato { margin: 26px 0 0; color: var(--muted); font-size: 14px; }
+.contato a { color: var(--silver); }
+.contato a:hover { color: var(--green); }
+
+.rodape { position: relative; z-index: 1; border-top: 1px solid var(--line); padding: 16px 20px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+.rodape nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 6px; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { color: var(--green); text-decoration: underline; }
+.rodape p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .luzes li { animation: none; } }
