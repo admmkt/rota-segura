@@ -1,0 +1,62 @@
+/* Página provisória de Natal. Sem script e sem fonte externa (CSP do site). */
+:root { --verde: #0b2a1c; --verde2: #134a31; --vermelho: #c8102e; --ouro: #f5c542; --branco: #fff8ec; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body.natal {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--branco);
+  background: radial-gradient(ellipse at top, var(--verde2) 0%, var(--verde) 60%, #061610 100%);
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; overflow: hidden; position: relative;
+}
+.neve { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.neve i {
+  position: absolute; top: -10px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--branco); opacity: .85; animation: cai linear infinite;
+}
+.neve i:nth-child(1)  { left: 5%;  animation-duration: 11s; animation-delay: 0s; }
+.neve i:nth-child(2)  { left: 15%; animation-duration: 14s; animation-delay: -4s; width: 5px; height: 5px; }
+.neve i:nth-child(3)  { left: 25%; animation-duration: 9s;  animation-delay: -2s; }
+.neve i:nth-child(4)  { left: 35%; animation-duration: 16s; animation-delay: -7s; width: 6px; height: 6px; }
+.neve i:nth-child(5)  { left: 45%; animation-duration: 12s; animation-delay: -1s; }
+.neve i:nth-child(6)  { left: 55%; animation-duration: 10s; animation-delay: -5s; width: 10px; height: 10px; opacity: .6; }
+.neve i:nth-child(7)  { left: 65%; animation-duration: 13s; animation-delay: -3s; }
+.neve i:nth-child(8)  { left: 75%; animation-duration: 15s; animation-delay: -8s; width: 5px; height: 5px; }
+.neve i:nth-child(9)  { left: 85%; animation-duration: 11s; animation-delay: -6s; }
+.neve i:nth-child(10) { left: 92%; animation-duration: 17s; animation-delay: -9s; width: 7px; height: 7px; }
+.neve i:nth-child(11) { left: 10%; animation-duration: 18s; animation-delay: -10s; opacity: .5; }
+.neve i:nth-child(12) { left: 70%; animation-duration: 12s; animation-delay: -11s; opacity: .5; }
+@keyframes cai {
+  from { transform: translateY(-10vh); }
+  to   { transform: translateY(110vh); }
+}
+
+.cartao {
+  position: relative; z-index: 1; text-align: center; max-width: 460px; width: 100%;
+  background: rgba(6, 22, 16, .55); border: 2px solid var(--ouro); border-radius: 18px;
+  padding: 36px 28px; box-shadow: 0 0 40px rgba(245, 197, 66, .18);
+}
+.estrela { margin: 0; font-size: 34px; color: var(--ouro); line-height: 1; text-shadow: 0 0 14px rgba(245, 197, 66, .8); }
+.logo { display: block; margin: 12px auto 8px; }
+h1 { margin: 6px 0 0; font-size: 26px; line-height: 1.2; }
+h1 small { display: block; font-size: 16px; font-weight: 400; color: var(--ouro); }
+.destaque {
+  display: inline-block; margin: 22px 0 14px; padding: 10px 20px; border-radius: 999px;
+  background: var(--vermelho); color: var(--branco); font-weight: 700; font-size: 20px;
+  box-shadow: 0 0 18px rgba(200, 16, 46, .5);
+}
+.texto { margin: 0 0 18px; line-height: 1.5; opacity: .92; }
+.contato { margin: 0; font-size: 14px; opacity: .8; }
+.contato a { color: var(--ouro); }
+.rodape { position: relative; z-index: 1; margin-top: 22px; font-size: 13px; opacity: .65; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .neve i { animation: none; }
+}
+@media (max-width: 420px) {
+  .cartao { padding: 28px 20px; }
+  h1 { font-size: 22px; }
+  .destaque { font-size: 18px; }
+}
+/* Assinatura (não remover): PS-2026-12-02-04db68571d9f */

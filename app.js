@@ -13,8 +13,16 @@ const brl = n => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFr
 const setAll = (cls, txt) => document.querySelectorAll("." + cls).forEach(e => { e.textContent = txt; });
 
 // Preços vêm do Worker; o HTML guarda os valores padrão caso a busca falhe.
+// Aviso de mudança de preço: o Worker diz até quando vale o preço atual e quanto será depois.
+const avisoPreco = p => {
+  if (!p.precoAntigo || !p.precoAntigoAte) return;
+  const dia = new Date(Date.parse(p.precoAntigoAte) - 1000).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const txt = `Preço válido para assinaturas feitas até ${dia}. A partir de 01/01, o plano passa a custar R$ ${brl(p.mensalNovo)}/mês ou R$ ${brl(p.anualNovo)}/ano.`;
+  document.querySelectorAll("[data-aviso-preco]").forEach(e => { e.textContent = txt; e.hidden = false; });
+};
 fetch(`${WORKER_URL}/precos`).then(r => r.ok ? r.json() : Promise.reject()).then(p => {
   const anual = p.promo ? p.anualAtual : p.anual;
+  avisoPreco(p);
   setAll("pMensal", brl(p.mensal));
   setAll("pFamilia", brl(p.familia));
   setAll("pAnual", brl(anual));

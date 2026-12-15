@@ -3,12 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=./">
-<link rel="canonical" href="./">
-<title>Rota Segura do Goes · Em breve</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Tutoriais — Rota Segura do Goes</title>
+<script src="antiframe.js"></script>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="description" content="Passo a passo com as telas reais: instalar o Rota Segura do Goes no Android, criar a conta, liberar as permissões e ativar o botão de pânico.">
+<link rel="stylesheet" href="style.css">
+<script src="tutorial.js" defer></script>
 </head>
-<body>
-<p>Em breve novidades. <a href="./">Continuar</a></p>
+<body class="apoio">
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="./"><img src="logo.svg" alt="" width="36" height="36"><span><b>ROTA SEGURA</b><small>do Goes</small></span></a>
+    <nav class="menu" aria-label="Páginas do site">
+      <a href="baixar.html">Baixar o app</a>
+      <a href="index.html#como">Como funciona</a>
+      <a href="index.html#planos">Planos</a>
+      <a href="comprar.html">Comprar</a>
+      <a href="tutorial.html" aria-current="page">Tutoriais</a>
+      <a href="conta.html">Minha conta</a>
+      <a href="reembolso.html">Reembolso</a>
+    </nav>
+  </div>
+</header>
+
+<main class="tut">
+  <section class="wrap tut-hero">
+    <p class="eyebrow">Tutorial com as telas reais</p>
+    <h1>Do download ao botão de pânico em <span class="verde">5 minutos</span>.</h1>
+    <p class="lead">Siga o celular: o ponto verde mostra onde tocar em cada tela. Use os botões, as setas do teclado ou arraste a tela para os lados.</p>
+    <p class="dica alerta">O Rota Segura do Goes funciona <b>de app para app</b>: você e cada contato precisam ter o app instalado, cada um com a própria conta. Para quem só recebe, o plano gratuito basta.</p>
+    <ol class="caps">
+      <li><a href="#instalar" data-ir="instalar"><span>01</span><b>Baixar e instalar</b><small>7 passos · avisos do Android</small></a></li>
+      <li><a href="#conta" data-ir="conta"><span>02</span><b>Conta e permissões</b><small>9 passos · por que cada uma</small></a></li>
+      <li><a href="#usar" data-ir="usar"><span>03</span><b>Contatos e botão</b><small>9 passos · como o alerta funciona</small></a></li>
+      <li><a href="#convite" data-ir="convite"><span>04</span><b>Aceitar um convite</b><small>2 passos · para quem recebe</small></a></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="instalar" aria-label="Passo a passo">
+    <div class="player" id="player" hidden>
+      <div class="p-tabs" role="tablist" aria-label="Capítulos"></div>
+      <div class="p-texto" aria-live="polite">
+        <p class="p-conta"></p>
+        <h2 class="p-titulo"></h2>
+        <div class="p-corpo"></div>
+      </div>
+      <div class="p-fone">
+        <div class="fone">
+          <div class="tela">
+            <img class="p-img" alt="" width="540" height="1200">
+            <button class="alvo" type="button"><span class="alvo-anel"></span><span class="alvo-rotulo">Toque aqui</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="p-ctrl">
+        <button class="btn ghost p-ant" type="button">← Anterior</button>
+        <div class="p-barra" aria-hidden="true"></div>
+        <button class="btn p-prox" type="button">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- Roteiro: o tutorial.js monta o passo a passo a partir destas listas (sem JS elas aparecem como estão). -->
+    <div class="roteiros">
+      <h2 class="r-cap">01 · Baixar e instalar</h2>
+      <ol class="roteiro" data-cap="instalar" data-nome="Baixar e instalar">
+        <li data-img="tut-i01.webp" data-x="26.1" data-y="66.8"><h3>Abra o site no celular</h3>
+          <p>No celular onde você vai usar o app, abra <b>admmkt.github.io/rota-segura</b> e toque em <b>Baixar para Android</b>.</p></li>
+        <li data-img="tut-i02.webp" data-x="68.3" data-y="59.2"><h3>Confirme o download</h3>
+          <p>O Chrome avisa que <b>o arquivo pode ser nocivo</b>. Esse aviso aparece em qualquer app baixado fora da Play Store. Toque em <b>Fazer o download mesmo assim</b>.</p></li>
+        <li data-img="tut-i03.webp" data-x="85.4" data-y="14.8"><h3>Abra o arquivo</h3>
+          <p>Quando terminar, toque em <b>Abrir</b>.</p>
+          <p class="dica">A faixa sumiu? Abra pela notificação de download ou pela pasta <b>Downloads</b>.</p></li>
+        <li data-img="tut-i04.webp" data-x="76.6" data-y="58.8"><h3>Libere a instalação</h3>
+          <p>Na primeira vez, o Android bloqueia apps de fora da loja. Toque em <b>Configurações</b>.</p></li>
+        <li data-img="tut-i05.webp" data-x="89.7" data-y="48.2"><h3>Permitir desta fonte</h3>
+          <p>Ligue a chave <b>Permitir desta fonte</b>. O Android volta sozinho para a instalação.</p>
+          <p class="dica">Não voltou? Toque na seta de voltar.</p></li>
+        <li data-img="tut-i06.webp" data-x="81.9" data-y="57.5"><h3>Instale</h3>
+          <p>Toque em <b>Instalar</b>.</p>
+          <p class="dica alerta">Se aparecer o <b>Google Play Protect</b> dizendo “App não verificado”, toque em <b>Mais detalhes</b> e depois em <b>Instalar mesmo assim</b>. O app é assinado digitalmente pelo desenvolvedor.</p></li>
+        <li data-img="tut-i07.webp" data-x="82.8" data-y="57.5"><h3>Instalado!</h3>
+          <p>Toque em <b>Abrir</b>. O ícone do Rota Segura do Goes também fica na tela inicial.</p></li>
+      </ol>
+
+      <h2 class="r-cap" id="conta">02 · Conta e permissões</h2>
+      <ol class="roteiro" data-cap="conta" data-nome="Conta e permissões">
+        <li data-img="tut-a01.webp" data-x="50" data-y="79"><h3>Crie sua conta</h3>
+          <p>Preencha seu nome (é ele que aparece no alerta), seu e-mail e uma senha. Toque em <b>Criar conta</b>.</p>
+          <p class="dica">Já tem conta? Toque em <b>Entrar</b>.</p></li>
+        <li data-img="tut-a02.webp" data-x="72" data-y="62.7"><h3>Confirme o e-mail</h3>
+          <p>Enviamos um link para o seu e-mail (olhe também o spam). Toque no link e volte ao app em <b>Já confirmei</b>.</p>
+          <p class="dica">Não chegou? Toque em <b>Reenviar</b>.</p></li>
+        <li data-img="tut-a03.webp" data-x="50" data-y="37.4"><h3>Permissões especiais</h3>
+          <p>O app lista as permissões que precisam ser ligadas à mão. Comece por <b>Liberar uso em segundo plano</b>.</p></li>
+        <li data-img="tut-a04.webp" data-x="81.6" data-y="61.5"><h3>Bateria</h3>
+          <p>Toque em <b>Permitir</b>. Assim o Android não desliga o app e você continua recebendo alertas.</p></li>
+        <li data-img="tut-a05.webp" data-x="50" data-y="37.5"><h3>Alerta em tela cheia</h3>
+          <p>Agora toque em <b>Permitir alerta em tela cheia</b>.</p></li>
+        <li data-img="tut-a06.webp" data-x="89.7" data-y="49.5"><h3>Ligue a chave</h3>
+          <p>Ligue <b>Permitir que esse app mostre notificações em tela cheia</b>. É isso que faz o alarme abrir com o celular bloqueado, como um despertador.</p></li>
+        <li data-img="tut-a07.webp" data-x="6.9" data-y="8.4"><h3>Volte ao app</h3>
+          <p>Com a chave ligada, toque na <b>seta de voltar</b>.</p></li>
+        <li data-img="tut-a08.webp" data-x="50" data-y="62.3"><h3>Localização</h3>
+          <p>Deixe <b>Exata</b> marcada e toque em <b>Durante o uso do app</b>. Seus contatos veem o ponto exato no mapa.</p></li>
+        <li data-img="tut-a09.webp" data-x="50" data-y="54.3"><h3>Notificações</h3>
+          <p>Toque em <b>Permitir</b> para receber os alertas dos seus contatos.</p>
+          <p class="dica alerta">Xiaomi, Samsung, Motorola: em Configurações → Apps → Rota Segura do Goes → Bateria, escolha <b>Sem restrições</b>. Senão o celular pode desligar a escuta de alertas.</p></li>
+      </ol>
+
+      <h2 class="r-cap" id="usar">03 · Contatos e botão</h2>
+      <ol class="roteiro" data-cap="usar" data-nome="Contatos e botão">
+        <li data-img="tut-a10.webp" data-x="50" data-y="45.2"><h3>Plano gratuito: só recebe</h3>
+          <p>No plano gratuito você já recebe alertas de quem te cadastrou: passe seu e-mail para essas pessoas. Para cadastrar contatos e usar o botão de pânico, toque em <b>Assinar versão completa</b>.</p></li>
+        <li data-img="tut-a11.webp" data-x="20" data-y="60.1"><h3>Assine pelo site</h3>
+          <p>O botão abre o site. Entre com o <b>mesmo e-mail e senha do app</b> e assine. O app libera sozinho em segundos.</p>
+          <p class="dica">Detalhes em <a href="#pagar">Como pagar</a>.</p></li>
+        <li data-img="tut-a13.webp" data-x="50" data-y="72.5"><h3>Plano completo ativo</h3>
+          <p>Agora aparecem o botão de pânico e os contatos de emergência. Toque em <b>Adicionar contato</b>.</p></li>
+        <li data-img="tut-a14.webp" data-x="50" data-y="61"><h3>Cadastre um contato</h3>
+          <p>Você pode ter até <b>3 contatos</b>. Informe o nome e o <b>e-mail que a pessoa usa no app dela</b>. A mensagem é opcional: sem ela, vai a mensagem padrão de emergência. Toque em <b>Salvar</b>.</p></li>
+        <li data-img="tut-a15.webp" data-x="50" data-y="44.4"><h3>Aguardando aceite</h3>
+          <p>O contato precisa ter o app instalado e tocar em <b>Aceitar</b>. Até lá aparece “aguardando aceite”. Depois, toque em <b>Ativar botão flutuante</b>.</p></li>
+        <li data-img="tut-a16.webp" data-x="50" data-y="36.1"><h3>Sobreposição de tela</h3>
+          <p>Para o botão ficar por cima dos outros apps, toque em <b>Permitir sobreposição de tela</b>.</p></li>
+        <li data-img="tut-a17.webp" data-x="31" data-y="66.2"><h3>Encontre o Rota Segura do Goes</h3>
+          <p>Na lista de apps, toque em <b>Rota Segura do Goes</b>.</p></li>
+        <li data-img="tut-a18.webp" data-x="89.7" data-y="49.5"><h3>Ligue a chave</h3>
+          <p>Ligue <b>Permitir sobreposição a outros apps</b>, volte ao app e toque de novo em <b>Ativar botão flutuante</b>.</p></li>
+        <li data-img="tut-a19.webp" data-x="90.5" data-y="17" data-rotulo="Botão de pânico"><h3>Seu botão de pânico</h3>
+          <p>O botão vermelho fica por cima de qualquer app; arraste para mudar de lugar. Em perigo, <b>um toque basta</b>:</p>
+          <ul class="fluxo"><li>o botão some e a tela escurece por um instante, para não chamar atenção;</li><li>seus contatos recebem a <b>sirene em tela cheia</b>, mesmo no silencioso;</li><li>eles acompanham você no <b>mapa ao vivo por 60 minutos</b>.</li></ul>
+          <p class="dica">Quer ver funcionando? Toque em <b>Testar alerta</b> (1 por dia): no celular dos contatos que aceitaram toca a sirene com a faixa <b>TESTE</b>, sem mapa ao vivo.</p>
+          <p class="dica alerta"><b>Precisa de internet</b> (dados móveis ou Wi-Fi) no seu celular e no do contato. Sem conexão, o alerta só sai quando a internet voltar.</p></li>
+      </ol>
+
+      <h2 class="r-cap" id="convite">04 · Aceitar um convite</h2>
+      <ol class="roteiro" data-cap="convite" data-nome="Aceitar um convite">
+        <li data-img="tut-c01.webp" data-x="76" data-y="59" data-rotulo="Toque em Aceitar"><h3>Pedido de contato</h3>
+          <p>Alguém cadastrou o <b>seu e-mail</b> como contato de emergência. Ao abrir o app, aparece o pedido com o nome e o e-mail de quem quer te adicionar.</p>
+          <p class="dica">Só aceite se conhece a pessoa. Sem aceitar, ela não recebe nada de você e você não recebe os alertas dela.</p></li>
+        <li data-img="tut-c02.webp" data-x="50" data-y="61" data-rotulo="Veja as localizações"><h3>Toque em Aceitar</h3>
+          <p>Toque em <b>Aceitar</b>. A partir daí você recebe os alertas dessa pessoa: sirene, tela vermelha e a localização no mapa. Use <b>Últimas localizações recebidas</b> para ver o último ponto de cada alerta.</p>
+          <p class="dica alerta">Quem envia precisa ter o app e estar com internet. Você também precisa de internet para receber o alerta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap info">
+    <div class="internet" role="note">
+      <h3>O botão de pânico precisa de internet</h3>
+      <p>O alerta e a localização viajam pela internet. <b>O seu celular e o do contato precisam estar conectados</b> (dados móveis ou Wi-Fi). Sem conexão, o alerta fica guardado no celular e só é enviado quando a internet voltar; o app mostra uma faixa vermelha quando você está sem internet.</p>
+      <p>Em lugares sem sinal, ligue para a <b>Polícia (190)</b>. O Rota Segura do Goes não substitui os serviços de emergência.</p>
+    </div>
+    <div class="novo" role="note">
+      <h3>Localização em tempo real</h3>
+      <p>Ao tocar o botão, sua localização é enviada em tempo real por <b>60 minutos</b>. Seus contatos acompanham você no <b>mapa ao vivo</b>.</p>
+      <p>Quem acompanha pode tocar em <b>Finalizar acompanhamento</b> no mapa (pede confirmação). Assim o envio para mesmo se você não tiver mais acesso ao seu celular. Faça isso só quando a pessoa estiver em segurança.</p>
+      <p>Se o celular de quem pediu ajuda ficar sem sinal ou for desligado, a <b>última localização recebida</b> fica guardada no celular de quem recebeu, em <b>Últimas localizações recebidas (24 h)</b>. Esse histórico <b>se apaga sozinho em 24 horas</b>: <b>anote o endereço ou tire um print</b> se precisar dele depois, por exemplo para entregar à polícia.</p>
+    </div>
+
+    <div class="aviso" role="note">
+      <h3>Permissões que o app pede e por quê</h3>
+      <ul>
+        <li><b>Notificações</b>: para você receber os alertas dos seus contatos.</li>
+        <li><b>Localização</b>: escolha <b>Durante o uso do app</b> e deixe <b>Exata</b> marcada, para o mapa mostrar o ponto certo.</li>
+        <li><b>Sobreposição de tela</b>: para o botão de pânico ficar por cima dos outros apps.</li>
+        <li><b>Alerta em tela cheia</b>: para o alarme abrir na tela mesmo com o celular bloqueado, como um despertador.</li>
+        <li><b>Uso em segundo plano (bateria)</b>: para o celular não desligar o app e você continuar recebendo alertas.</li>
+        <li><b>Administrador do dispositivo</b> (opcional, em <b>Bloquear o celular após enviar o alerta</b>): só para bloquear a tela depois de enviar o alerta. Com essa opção ligada o Android não deixa desinstalar o app; para desinstalar, desligue-a antes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="pagar">
+    <h2>Como pagar</h2>
+    <p>O plano completo custa <b>R$ 9,90/mês</b>, pago no cartão pelo Mercado Pago. Cancele quando quiser.</p>
+    <ol class="steps">
+      <li><b>Crie sua conta no app primeiro</b> (veja o passo a passo acima).</li>
+      <li><b>No site</b>, abra a <a href="comprar.html">página de compra</a>, escolha o plano e entre com o <b>mesmo e-mail e senha</b> do app.</li>
+      <li>Confira o <b>E-mail da sua conta no Mercado Pago</b> e toque em <b>Pagar agora</b>.</li>
+      <li><b>Pague no Mercado Pago</b> (você é levado ao site deles). Não vemos nem guardamos os dados do seu cartão.</li>
+      <li><b>Volte ao site.</b> O plano costuma liberar em segundos e a tela mostra “Plano completo ativo”. Se não liberar, clique em <b>Já paguei — verificar pagamento</b>; se ainda não achar, espere alguns minutos e tente de novo.</li>
+      <li><b>Abra o app.</b> Ele libera sozinho; se não mudar, feche e abra de novo.</li>
+    </ol>
+    <div class="aviso" role="note">
+      <h3>Como cancelar</h3>
+      <p>Entre em <a href="conta.html">Minha conta</a> e toque em <b>Cancelar renovação</b>. Você continua com acesso até a data de validade, e nenhuma nova cobrança é feita.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="excluir">
+    <h2>Excluir a conta</h2>
+    <p><b>No app:</b> na tela principal, toque em <b>Excluir conta</b>. <b>No site:</b> entre em <a href="conta.html">Minha conta</a> e clique em <b>Excluir minha conta</b>.</p>
+    <div class="aviso" role="note">
+      <h3>E se eu já paguei o mês?</h3>
+      <p>A assinatura é cancelada na hora e não há novas cobranças. Se você tiver um período pago, a conta continua funcionando até o fim dele e depois é apagada com todos os dados (contatos, alertas e localização). Sem período pago, a conta é apagada imediatamente. Não dá para desfazer.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap muted">
+  <p class="versao">App Android: versão <span data-versao>—</span></p>
+  <p><a href="./">Início</a> · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="tutorial.html">Tutoriais</a> · <a href="reembolso.html">Pedir reembolso</a></p>
+  <p class="criado">Criado por <b>Pires Softwares</b> · <a href="mailto:pires.softwares@gmail.com">pires.softwares@gmail.com</a></p>
+</footer>
+<script src="versao.js" defer></script>
+<script src="ajuda.js" defer></script>
 </body>
 </html>

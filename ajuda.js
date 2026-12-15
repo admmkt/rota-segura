@@ -12,7 +12,7 @@
     : "Os valores atuais estão na página Comprar.";
 
   const TELA = {
-    inicio: { texto: "Oi! Sou o assistente do Rota Segura. Sobre o que você quer saber?", opcoes: [
+    inicio: { texto: "Oi! Sou o assistente do Rota Segura do Goes. Sobre o que você quer saber?", opcoes: [
       { t: "Instalar o app", ir: "instalar" },
       { t: "Criar conta e escolher plano", ir: "contratar" },
       { t: "Pagamento não apareceu", ir: "pagamento" },
@@ -22,7 +22,7 @@
       { t: "Contatos e alertas", ir: "contatos" },
       { t: "Falar com a equipe", ir: "humano" },
     ] },
-    instalar: { texto: "Para instalar no Android:\n1) Abra o site no celular e toque em Baixar o Rota Segura.\n2) Se o Chrome avisar que o arquivo pode ser nocivo, toque em Fazer o download mesmo assim. Esse aviso aparece em todo app fora da Play Store.\n3) Abra o arquivo baixado (ou a pasta Downloads) e toque em Instalar.", opcoes: [
+    instalar: { texto: "Para instalar no Android:\n1) Abra o site no celular e toque em Baixar o Rota Segura do Goes.\n2) Se o Chrome avisar que o arquivo pode ser nocivo, toque em Fazer o download mesmo assim. Esse aviso aparece em todo app fora da Play Store.\n3) Abra o arquivo baixado (ou a pasta Downloads) e toque em Instalar.", opcoes: [
       { t: "Passo a passo com imagens", href: "tutorial.html#instalar" },
       { t: "Página de download", href: "baixar.html" },
     ] },
@@ -43,7 +43,7 @@
       { t: "Ir para Pedir reembolso", href: "reembolso.html" },
       { t: "Falar com a equipe", ir: "humano" },
     ] },
-    contatos: { texto: "Você cadastra até 3 contatos pelo e-mail que eles usam no Rota Segura. Só recebe os alertas quem aceitar o convite.\n\nO alerta manda uma sirene em tela cheia e a sua localização no mapa. Para enviar alertas é preciso ter plano. Com o plano gratuito, você recebe os alertas dos seus contatos.", opcoes: [
+    contatos: { texto: "Você cadastra até 3 contatos pelo e-mail que eles usam no Rota Segura do Goes. Só recebe os alertas quem aceitar o convite.\n\nO alerta manda uma sirene em tela cheia e a sua localização no mapa. Para enviar alertas é preciso ter plano. Com o plano gratuito, você recebe os alertas dos seus contatos.", opcoes: [
       { t: "Como instalar", ir: "instalar" },
     ] },
     humano: { texto: "Fale com a equipe pelo e-mail pires.softwares@gmail.com. Diga o e-mail da sua conta e o que aconteceu.\n\nA equipe nunca pede sua senha por e-mail.", opcoes: [
@@ -60,11 +60,11 @@
   painel.className = "ajuda-painel";
   painel.hidden = true;
   painel.setAttribute("role", "dialog");
-  painel.setAttribute("aria-label", "Ajuda do Rota Segura");
+  painel.setAttribute("aria-label", "Ajuda do Rota Segura do Goes");
   const cabeca = document.createElement("div");
   cabeca.className = "ajuda-cabeca";
   const titulo = document.createElement("strong");
-  titulo.textContent = "Assistente Rota Segura";
+  titulo.textContent = "Assistente Rota Segura do Goes";
   const fechar = document.createElement("button");
   fechar.type = "button";
   fechar.className = "ajuda-fechar";

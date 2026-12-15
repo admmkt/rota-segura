@@ -535,3 +535,7 @@ html.emFrame { display: none !important; }
 .ajuda-opcao { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--green-deep); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 14px; line-height: 1.25; text-align: left; text-decoration: none; cursor: pointer; }
 .ajuda-opcao:hover { background: var(--card-hi); }
 .ajuda-opcao.sec { border-color: var(--line); color: var(--muted); }
+
+/* Aviso de mudança de preço (home e comprar). */
+.aviso-preco { margin: 0 auto 18px; max-width: 640px; padding: 10px 14px; border: 1px solid rgba(251,191,36,.45); border-radius: 10px; background: rgba(251,191,36,.08); color: #fbd36b; font-size: 14px; text-align: center; }
+.aviso-preco[hidden] { display: none; }
