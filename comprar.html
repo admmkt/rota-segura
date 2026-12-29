@@ -55,6 +55,11 @@
         <span class="op-preco">R$ <span class="pMensal">9,90</span><small>/mês</small></span>
         <span class="op-txt">No cartão, todo mês. Cancele quando quiser.</span>
       </button>
+      <button type="button" class="opcao escolha" data-plano="pix" aria-pressed="false">
+        <span class="op-topo"><span>Mensal no Pix</span></span>
+        <span class="op-preco">R$ <span class="pMensal">9,90</span><small>/1 mês</small></span>
+        <span class="op-txt">Paga 1 mês no Pix. <b>Não renova sozinho</b>: para continuar, pague de novo no fim do mês.</span>
+      </button>
       <button type="button" class="opcao escolha" data-plano="gratis" aria-pressed="false">
         <span class="op-topo"><span>Gratuito</span></span>
         <span class="op-preco">R$ 0</span>
@@ -87,8 +92,13 @@
       <p class="resumo-linha"><span>Valor</span><b id="resumoValor">R$ 79,90</b></p>
     </div>
     <p id="avisoTroca" class="sub" hidden>Sua renovação mensal será cancelada. O anual começa depois do último dia já pago, então você não perde nada.</p>
+    <p id="avisoPix" class="sub" hidden>Vale 1 mês e <b>não renova sozinho</b>. Nada é cobrado depois: para continuar, pague mais um mês no Pix ou escolha outro plano. Se você já assina no cartão, a renovação no cartão é cancelada e os dias que você já pagou continuam valendo.</p>
+    <div id="sugestaoPix" class="resumo" hidden>
+      <p class="sub"><b>O cartão não foi aprovado?</b> Às vezes o Mercado Pago ou o banco recusa o cartão. Pague o mês no Pix: o plano é liberado assim que o Pix cai, normalmente em segundos.</p>
+      <button id="irPix" class="acao" type="button">Pagar o mês no Pix</button>
+    </div>
     <p class="sub">Você vai para o Mercado Pago. Pague por lá e depois volte aqui.</p>
-    <label class="campo">E-mail da sua conta no Mercado Pago
+    <label class="campo" id="mpEmailCampo">E-mail da sua conta no Mercado Pago
       <input id="mpEmail" type="email" autocomplete="email" inputmode="email">
     </label>
     <button id="pagarBtn" class="acao" type="button">Pagar agora</button>
